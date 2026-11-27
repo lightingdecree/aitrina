@@ -199,7 +199,7 @@ def run_scout_agent(
     Returns:
         (matched_jobs, gaps, agent_trace)
     """
-    from backend.rag.vector_store import search_jobs
+    from rag.vector_store import search_jobs
 
     trace: List[Dict[str, Any]] = []
 

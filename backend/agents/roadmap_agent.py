@@ -95,7 +95,7 @@ def generate_roadmap(
     gaps: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
     """Generate a 6-week roadmap using Gemini + RAG resources."""
-    from backend.rag.vector_store import search_resources
+    from rag.vector_store import search_resources
 
     # Fetch relevant resources for top gaps
     top_gaps = [g["skill"] for g in gaps[:5]]
@@ -158,7 +158,7 @@ def generate_micro_project(
     profile: Dict[str, Any],
 ) -> Dict[str, Any]:
     """Generate a 48-hour weekend micro-project idea."""
-    from backend.rag.vector_store import search_resources
+    from rag.vector_store import search_resources
 
     resources = search_resources(top_skill, top_k=3)
 
@@ -216,7 +216,7 @@ def run_roadmap_agent(
 
     # Step 1: RAG resource retrieval
     t0 = time.time()
-    from backend.rag.vector_store import search_resources
+    from rag.vector_store import search_resources
     top_gaps = [g["skill"] for g in gaps[:3]] or ["Python"]
     resources = search_resources(" ".join(top_gaps), top_k=6)
     trace.append({

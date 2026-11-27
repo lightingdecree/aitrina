@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    color-scheme: light only;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/80 rounded-full hover:bg-slate-400/80;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-[#FFFFFF] border border-slate-200 rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,23,42,0.05)];
+  }
+
+  .card-hover {
+    @apply bg-[#FFFFFF] border border-slate-200 rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,23,42,0.05)] transition-all duration-200 hover:border-indigo-300 hover:shadow-[0_8px_24px_rgba(79,70,229,0.08)];
+  }
+
+  .btn-primary {
+    @apply bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm shadow-indigo-600/20 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 text-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-[#FFFFFF] hover:bg-slate-50 active:bg-slate-100 text-[#0F172A] border border-slate-200 font-semibold px-4 py-2 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 text-sm;
+  }
+
+  .btn-emerald {
+    @apply bg-[#059669] hover:bg-[#047857] text-white font-semibold px-4 py-2 rounded-xl shadow-sm shadow-emerald-600/20 transition-all duration-150 inline-flex items-center justify-center gap-1.5 text-sm;
+  }
+
+  .btn-rose-soft {
+    @apply bg-rose-50 hover:bg-rose-100 text-[#E11D48] border border-rose-200 font-semibold px-4 py-2 rounded-xl transition-all duration-150 inline-flex items-center justify-center gap-1.5 text-sm;
+  }
+
+  .pill-filter {
+    @apply px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 border whitespace-nowrap inline-flex items-center gap-1.5;
+  }
+
+  .pill-filter-active {
+    @apply bg-[#4F46E5] text-white border-[#4F46E5] shadow-sm shadow-indigo-600/20;
+  }
+
+  .pill-filter-inactive {
+    @apply bg-[#FFFFFF] text-slate-700 border-slate-200 hover:border-indigo-300 hover:text-[#4F46E5];
+  }
+
+  .skill-badge {
+    @apply px-2.5 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1;
+  }
+
+  .skill-badge-indigo {
+    @apply bg-indigo-50 text-[#4F46E5] border border-indigo-200/80;
+  }
+
+  .skill-badge-emerald {
+    @apply bg-emerald-50 text-[#059669] border border-emerald-200/80;
+  }
+
+  .skill-badge-rose {
+    @apply bg-rose-50 text-[#E11D48] border border-rose-200/80;
+  }
+
+  .skill-badge-amber {
+    @apply bg-amber-50 text-[#D97706] border border-amber-200/80;
+  }
+
+  .skill-badge-slate {
+    @apply bg-slate-100 text-slate-700 border border-slate-200;
+  }
+
+  .input-field {
+    @apply w-full border border-slate-200 bg-[#FFFFFF] rounded-xl px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20 focus:border-[#4F46E5] transition-all;
+  }
+
+  .section-title {
+    @apply text-lg font-bold text-[#0F172A] tracking-tight;
+  }
+
+  .loading-spinner {
+    @apply w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;
+  }
+}

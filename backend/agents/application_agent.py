@@ -254,8 +254,8 @@ def run_autonomous_scout(
     Returns:
         (approval_queue_items, agent_trace)
     """
-    from backend.rag.vector_store import search_jobs
-    from backend.agents.scout_agent import compute_trust_score
+    from rag.vector_store import search_jobs
+    from agents.scout_agent import compute_trust_score
 
     trace: List[Dict[str, Any]] = []
     existing_ids = set(existing_job_ids or [])
@@ -332,7 +332,7 @@ def run_application_agent(
     Returns:
         (result_dict, agent_trace)
     """
-    import backend.memory as memory
+    import memory
 
     trace: List[Dict[str, Any]] = []
 

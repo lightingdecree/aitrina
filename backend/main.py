@@ -65,12 +65,12 @@ app.add_middleware(
 
 def _safe_import():
     """Lazy import of agent modules."""
-    import backend.memory as memory
-    from backend.agents.profile_agent import run_profile_agent
-    from backend.agents.scout_agent import run_scout_agent
-    from backend.agents.roadmap_agent import run_roadmap_agent
-    from backend.agents.interview_agent import run_interview_agent
-    from backend.agents.application_agent import run_application_agent
+    import memory
+    from agents.profile_agent import run_profile_agent
+    from agents.scout_agent import run_scout_agent
+    from agents.roadmap_agent import run_roadmap_agent
+    from agents.interview_agent import run_interview_agent
+    from agents.application_agent import run_application_agent
     return memory, run_profile_agent, run_scout_agent, run_roadmap_agent, run_interview_agent, run_application_agent
 
 
@@ -424,7 +424,7 @@ async def micro_project(request: MicroProjectRequest):
     t0 = time.time()
     try:
         memory, _, _, run_roadmap_agent, _, _ = _safe_import()
-        from backend.agents.roadmap_agent import generate_micro_project
+        from agents.roadmap_agent import generate_micro_project
 
         profile = memory.get_profile()
         gaps = memory.get_gaps()
