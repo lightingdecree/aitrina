@@ -40,7 +40,7 @@ export default function SlideOverDrawer({
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/25 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-[#1F1218]/20 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -51,24 +51,24 @@ export default function SlideOverDrawer({
         aria-modal="true"
         aria-label={title}
         className={clsx(
-          'relative z-10 w-full bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col animate-slide-in-right',
+          'relative z-10 w-full bg-[#FFFFFF] h-full shadow-2xl border-l border-[#E8DFDA] flex flex-col animate-slide-in-right',
           widthClass,
         )}
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-slate-100 flex items-start gap-3 bg-white sticky top-0 z-10">
+        <div className="px-6 py-5 border-b border-[#E8DFDA] flex items-start gap-3 bg-[#FFFFFF] sticky top-0 z-10">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-lg font-bold text-slate-900 leading-snug">{title}</h2>
+              <h2 className="text-lg font-bold text-[#1F1218] leading-snug">{title}</h2>
               {badge}
             </div>
             {subtitle && (
-              <p className="text-sm text-slate-500 mt-0.5 truncate">{subtitle}</p>
+              <p className="text-sm text-[#5C4B51] mt-0.5 truncate">{subtitle}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+            className="p-2 rounded-xl text-[#5C4B51] hover:text-[#1F1218] hover:bg-[#FBF2E8] transition-colors shrink-0"
             aria-label="Close drawer"
           >
             <X className="w-4 h-4" />
@@ -76,13 +76,13 @@ export default function SlideOverDrawer({
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6 bg-slate-50/40">
+        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6 bg-[#FDFBF9]">
           {children}
         </div>
 
         {/* Footer */}
         {footer && (
-          <div className="px-6 py-4 border-t border-slate-200/80 bg-white flex items-center justify-end gap-3">
+          <div className="px-6 py-4 border-t border-[#E8DFDA] bg-[#FFFFFF] flex items-center justify-end gap-3">
             {footer}
           </div>
         )}

@@ -5,7 +5,6 @@ import {
   Zap,
   Brain,
   AlertCircle,
-  Compass,
   Activity,
 } from 'lucide-react';
 import clsx from 'clsx';
@@ -86,7 +85,7 @@ export default function HomePage() {
       setDemoLoading(true);
       setDemoError('');
       setActiveStatus(
-        'Loading Demo Student Profile (Alex Chen) → scouting 24 internships & building roadmap…',
+        'Aitrina is loading Demo Student Profile (Alex Chen) → scouting 24 internships & building roadmap…',
       );
       try {
         const res: ApiResponse<DemoProfileResult> = await getDemoProfile();
@@ -176,46 +175,70 @@ export default function HomePage() {
   const isAgentWorking = activeStatus !== null || demoLoading;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#FDFBF9] text-[#1F1218]">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E8DFDA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Brand & Status */}
+          {/* Stylized Aitrina Brand Logo & Live Status */}
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#4F46E5] text-white flex items-center justify-center shadow-sm shadow-indigo-600/20 shrink-0">
-              <Compass className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2.5">
-                <span className="font-bold text-base tracking-tight text-[#0F172A]">
+            <button
+              type="button"
+              onClick={() => setActiveTab('profile')}
+              className="inline-flex items-center gap-2 bg-[#5A002C] hover:bg-[#73083B] text-[#F5DEC4] px-3.5 py-1.5 rounded-full shadow-sm shadow-[#5A002C]/20 transition-colors shrink-0"
+              aria-label="Aitrina Home"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3L4.5 20H8.2L12 10.8L15.8 20H19.5L12 3Z"
+                  fill="#F5DEC4"
+                />
+                <circle cx="12" cy="17.5" r="1.6" fill="#00D492" />
+              </svg>
+              <span className="font-bold text-base tracking-tight leading-none text-[#F5DEC4]">
+                Λitrina
+              </span>
+            </button>
+
+            <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:gap-2.5">
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-sm text-[#1F1218] hidden lg:inline">
                   Aitrina
                 </span>
-                <span
-                  className={clsx(
-                    'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border',
-                    connected === null
-                      ? 'bg-slate-50 text-slate-600 border-slate-200'
-                      : connected
-                        ? 'bg-emerald-50 text-[#059669] border-emerald-200'
-                        : 'bg-rose-50 text-[#E11D48] border-rose-200',
-                  )}
-                >
-                  <span
-                    className={clsx(
-                      'w-1.5 h-1.5 rounded-full',
-                      connected === null
-                        ? 'bg-slate-400 animate-pulse'
-                        : connected
-                          ? 'bg-[#059669] animate-pulse'
-                          : 'bg-[#E11D48]',
-                    )}
-                  />
-                  {connected === null ? 'Connecting…' : connected ? 'API Live' : 'API Offline'}
+                <span className="text-xs text-[#5C4B51] hidden md:inline truncate">
+                  The Autonomous Career Agent
                 </span>
               </div>
-              <p className="text-xs text-slate-500 hidden sm:block truncate">
-                The Autonomous Career Agent
-              </p>
+
+              <span
+                className={clsx(
+                  'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border w-fit',
+                  connected === null
+                    ? 'bg-[#F7F3F0] text-[#5C4B51] border-[#E8DFDA]'
+                    : connected
+                      ? 'bg-[#E8FBF4] text-[#008C5E] border-[#00D492]/40'
+                      : 'bg-rose-50 text-[#E11D48] border-rose-200',
+                )}
+              >
+                <span
+                  className={clsx(
+                    'w-1.5 h-1.5 rounded-full',
+                    connected === null
+                      ? 'bg-[#9B8990] animate-pulse'
+                      : connected
+                        ? 'bg-[#00B87C] animate-pulse'
+                        : 'bg-[#E11D48]',
+                  )}
+                />
+                {connected === null ? 'Connecting…' : connected ? 'API Live' : 'API Offline'}
+              </span>
             </div>
           </div>
 
@@ -239,7 +262,7 @@ export default function HomePage() {
                 </>
               ) : (
                 <>
-                  <Zap className="w-4 h-4 text-amber-300" />
+                  <Zap className="w-4 h-4 text-[#F5DEC4]" />
                   <span className="hidden sm:inline">Load Demo Student Profile</span>
                   <span className="sm:hidden">Demo</span>
                 </>
@@ -253,26 +276,26 @@ export default function HomePage() {
               className={clsx(
                 'relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200',
                 isAgentWorking
-                  ? 'bg-indigo-50 text-[#4F46E5] border-indigo-300 shadow-sm shadow-indigo-500/15 animate-pulse-soft'
-                  : 'bg-[#FFFFFF] text-[#0F172A] border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50',
+                  ? 'bg-[#FBF2E8] text-[#5A002C] border-[#5A002C]/40 shadow-sm shadow-[#5A002C]/10 animate-pulse-soft'
+                  : 'bg-[#FFFFFF] text-[#1F1218] border-[#E8DFDA] hover:border-[#5A002C]/40 hover:bg-[#FBF2E8]/60',
               )}
               title="Open Agent Brain Execution Trace"
             >
               <span className="relative flex h-2 w-2">
                 {isAgentWorking && (
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4F46E5] opacity-75" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5A002C] opacity-75" />
                 )}
                 <span
                   className={clsx(
                     'relative inline-flex rounded-full h-2 w-2',
-                    isAgentWorking ? 'bg-[#4F46E5]' : 'bg-[#059669]',
+                    isAgentWorking ? 'bg-[#5A002C]' : 'bg-[#00B87C]',
                   )}
                 />
               </span>
-              <Brain className="w-4 h-4 text-[#4F46E5]" />
+              <Brain className="w-4 h-4 text-[#5A002C]" />
               <span>Agent Brain</span>
-              <span className="text-slate-400">•</span>
-              <span className="text-[#4F46E5] tabular-nums">
+              <span className="text-[#9B8990]">•</span>
+              <span className="text-[#5A002C] tabular-nums">
                 {traces.length} {traces.length === 1 ? 'step' : 'steps'}
               </span>
             </button>
@@ -290,9 +313,9 @@ export default function HomePage() {
 
       {/* Friendly Live Agent Status Banner */}
       {activeStatus && (
-        <div className="bg-[#4F46E5] text-white text-xs sm:text-sm font-medium animate-fade-in">
+        <div className="bg-[#5A002C] text-[#F5DEC4] text-xs sm:text-sm font-medium animate-fade-in">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2.5">
-            <Activity className="w-4 h-4 animate-pulse shrink-0" />
+            <Activity className="w-4 h-4 animate-pulse shrink-0 text-[#00D492]" />
             <span>{activeStatus}</span>
           </div>
         </div>

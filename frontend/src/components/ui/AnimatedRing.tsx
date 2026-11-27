@@ -35,7 +35,7 @@ export default function AnimatedRing({
 
   const strokeColor =
     color ??
-    (targetPct >= 70 ? '#059669' : targetPct >= 40 ? '#d97706' : '#e11d48');
+    (targetPct >= 70 ? '#00B87C' : targetPct >= 40 ? '#D97706' : '#E11D48');
 
   return (
     <div className="flex flex-col items-center gap-1.5 shrink-0">
@@ -45,7 +45,7 @@ export default function AnimatedRing({
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke="#e2e8f0"
+            stroke="#EDE5E0"
             strokeWidth={strokeWidth}
             fill="none"
           />
@@ -63,19 +63,19 @@ export default function AnimatedRing({
           />
         </svg>
         <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-          <span className="text-sm font-bold text-slate-900">
+          <span className="text-sm font-bold text-[#1F1218]">
             {targetPct}
             {sublabel === 'match' ? '%' : ''}
           </span>
           {sublabel && (
-            <span className="text-[9px] font-medium text-slate-400 uppercase tracking-wider mt-0.5">
+            <span className="text-[9px] font-medium text-[#5C4B51] uppercase tracking-wider mt-0.5">
               {sublabel}
             </span>
           )}
         </span>
       </div>
       {label && (
-        <span className="text-xs font-medium text-slate-500 text-center">{label}</span>
+        <span className="text-xs font-medium text-[#5C4B51] text-center">{label}</span>
       )}
     </div>
   );

@@ -16,25 +16,25 @@ import {
 import type { AgentTraceItem } from '@/types';
 
 const AGENT_COLORS: Record<string, string> = {
-  ProfileAgent: 'bg-indigo-50 text-indigo-700 border-indigo-200/70',
-  ScoutAgent: 'bg-sky-50 text-sky-700 border-sky-200/70',
-  RoadmapAgent: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
-  InterviewAgent: 'bg-amber-50 text-amber-700 border-amber-200/70',
-  ApplicationAgent: 'bg-violet-50 text-violet-700 border-violet-200/70',
-  DemoLoader: 'bg-slate-100 text-slate-700 border-slate-200',
+  ProfileAgent: 'bg-[#FBF2E8] text-[#5A002C] border-[#EEDCC7]',
+  ScoutAgent: 'bg-[#FBF2E8] text-[#73083B] border-[#EEDCC7]',
+  RoadmapAgent: 'bg-[#E8FBF4] text-[#008C5E] border-[#00D492]/40',
+  InterviewAgent: 'bg-amber-50 text-[#D97706] border-amber-200/80',
+  ApplicationAgent: 'bg-[#5A002C]/10 text-[#5A002C] border-[#5A002C]/20',
+  DemoLoader: 'bg-[#F7F3F0] text-[#5C4B51] border-[#E8DFDA]',
   Memory: 'bg-orange-50 text-orange-700 border-orange-200/70',
 };
 
 function TraceCard({ item }: { item: AgentTraceItem }) {
   const [expanded, setExpanded] = useState(false);
   const badgeColor =
-    AGENT_COLORS[item.agent] ?? 'bg-slate-100 text-slate-700 border-slate-200';
+    AGENT_COLORS[item.agent] ?? 'bg-[#F7F3F0] text-[#5C4B51] border-[#E8DFDA]';
 
   return (
     <div
       className={clsx(
-        'rounded-xl border text-xs transition-all duration-150 animate-fade-in bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
-        item.error ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200/80 hover:border-indigo-200',
+        'rounded-xl border text-xs transition-all duration-150 animate-fade-in bg-[#FFFFFF] shadow-[0_1px_2px_rgba(31,18,24,0.03)]',
+        item.error ? 'border-rose-200 bg-rose-50/40' : 'border-[#E8DFDA] hover:border-[#5A002C]/35',
       )}
     >
       <button
@@ -51,48 +51,48 @@ function TraceCard({ item }: { item: AgentTraceItem }) {
           {item.agent.replace('Agent', '').replace('Loader', '')}
         </span>
 
-        <span className="font-mono text-slate-700 font-medium truncate flex-1">
+        <span className="font-mono text-[#1F1218] font-medium truncate flex-1">
           {item.tool}
         </span>
 
-        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 tabular-nums shrink-0">
+        <span className="inline-flex items-center gap-1 text-[11px] text-[#5C4B51] tabular-nums shrink-0">
           <Clock className="w-3 h-3" />
           {item.latency_ms}ms
         </span>
 
         {item.error ? (
-          <AlertCircle className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+          <AlertCircle className="w-3.5 h-3.5 text-[#E11D48] shrink-0" />
         ) : (
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#00B87C] shrink-0" />
         )}
 
         {expanded ? (
-          <ChevronUp className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <ChevronUp className="w-3.5 h-3.5 text-[#5C4B51] shrink-0" />
         ) : (
-          <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <ChevronDown className="w-3.5 h-3.5 text-[#5C4B51] shrink-0" />
         )}
       </button>
 
       {expanded && (
-        <div className="px-3 pb-3 space-y-2 border-t border-slate-100 pt-2.5">
+        <div className="px-3 pb-3 space-y-2 border-t border-[#E8DFDA]/70 pt-2.5">
           <div>
-            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+            <div className="text-[10px] font-bold text-[#5C4B51] uppercase tracking-wider mb-1">
               Input Summary
             </div>
-            <div className="font-mono text-[11px] text-slate-700 bg-slate-50 border border-slate-100 rounded-lg p-2 break-words">
+            <div className="font-mono text-[11px] text-[#1F1218] bg-[#FDFBF9] border border-[#E8DFDA] rounded-lg p-2 break-words">
               {item.input}
             </div>
           </div>
           <div>
-            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+            <div className="text-[10px] font-bold text-[#5C4B51] uppercase tracking-wider mb-1">
               Output Summary
             </div>
             <div
               className={clsx(
                 'font-mono text-[11px] rounded-lg p-2 break-words border',
                 item.error
-                  ? 'text-rose-700 bg-rose-50 border-rose-100'
-                  : 'text-slate-700 bg-slate-50 border-slate-100',
+                  ? 'text-[#E11D48] bg-rose-50 border-rose-200'
+                  : 'text-[#1F1218] bg-[#FDFBF9] border-[#E8DFDA]',
               )}
             >
               {item.output}
@@ -136,7 +136,7 @@ export default function AgentSidebar({
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Subtle backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/20 backdrop-blur-[1px] transition-opacity"
+        className="fixed inset-0 bg-[#1F1218]/20 backdrop-blur-[1px] transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -145,22 +145,22 @@ export default function AgentSidebar({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Agent Brain Execution Trace"
-        className="relative z-10 w-full max-w-md bg-white h-full border-l border-slate-200 shadow-2xl flex flex-col animate-slide-in-right"
+        aria-label="Aitrina Agent Brain Execution Trace"
+        className="relative z-10 w-full max-w-md bg-[#FFFFFF] h-full border-l border-[#E8DFDA] shadow-2xl flex flex-col animate-slide-in-right"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2.5 bg-white">
-          <div className="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
-            <Brain className="w-4 h-4 text-indigo-600" />
+        <div className="px-5 py-4 border-b border-[#E8DFDA] flex items-center gap-2.5 bg-[#FFFFFF]">
+          <div className="w-8 h-8 rounded-xl bg-[#FBF2E8] border border-[#EEDCC7] flex items-center justify-center">
+            <Brain className="w-4 h-4 text-[#5A002C]" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-sm text-slate-900">Agent Brain</h2>
-              <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full">
+              <h2 className="font-bold text-sm text-[#1F1218]">Agent Brain</h2>
+              <span className="text-[11px] font-semibold text-[#5A002C] bg-[#FBF2E8] border border-[#EEDCC7] px-2 py-0.5 rounded-full">
                 {traces.length} {traces.length === 1 ? 'step' : 'steps'}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#5C4B51]">
               Live execution trace · {totalLatency}ms cumulative
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function AgentSidebar({
             <button
               type="button"
               onClick={onClear}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+              className="p-1.5 rounded-lg text-[#5C4B51] hover:text-[#E11D48] hover:bg-rose-50 transition-colors"
               title="Clear trace history"
             >
               <Trash2 className="w-4 h-4" />
@@ -178,7 +178,7 @@ export default function AgentSidebar({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="p-1.5 rounded-lg text-[#5C4B51] hover:text-[#1F1218] hover:bg-[#FBF2E8] transition-colors"
             aria-label="Close Agent Brain"
           >
             <X className="w-4 h-4" />
@@ -187,21 +187,21 @@ export default function AgentSidebar({
 
         {/* Live running indicator */}
         {activeStatus && (
-          <div className="mx-4 mt-4 px-3.5 py-2.5 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center gap-2.5 text-xs text-indigo-700">
-            <Activity className="w-4 h-4 text-indigo-600 animate-pulse shrink-0" />
+          <div className="mx-4 mt-4 px-3.5 py-2.5 rounded-xl bg-[#FBF2E8] border border-[#EEDCC7] flex items-center gap-2.5 text-xs text-[#5A002C]">
+            <Activity className="w-4 h-4 text-[#5A002C] animate-pulse shrink-0" />
             <span className="font-medium leading-snug">{activeStatus}</span>
           </div>
         )}
 
         {/* Trace list */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-50/60">
+        <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#FDFBF9]">
           {traces.length === 0 ? (
-            <div className="text-center py-20 text-slate-400 px-6">
-              <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mx-auto mb-3 shadow-sm">
-                <Brain className="w-6 h-6 text-slate-300" />
+            <div className="text-center py-20 text-[#5C4B51] px-6">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFFFFF] border border-[#E8DFDA] flex items-center justify-center mx-auto mb-3 shadow-sm">
+                <Brain className="w-6 h-6 text-[#5A002C]/40" />
               </div>
-              <p className="text-sm font-semibold text-slate-600">Agent Brain is standing by</p>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-sm font-semibold text-[#1F1218]">Agent Brain is standing by</p>
+              <p className="text-xs text-[#5C4B51] mt-1 leading-relaxed">
                 Every tool call, RAG lookup, scam scan, and Gemini evaluation appears here in real time.
               </p>
             </div>

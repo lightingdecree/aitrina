@@ -31,14 +31,14 @@ export default function CopyButton({ text, label = 'Copy', className }: CopyButt
       className={clsx(
         'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-150',
         copied
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 scale-[1.02]'
-          : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-200 hover:text-indigo-700 hover:bg-indigo-50/40',
+          ? 'bg-[#E8FBF4] text-[#008C5E] border-[#00D492]/50 scale-[1.02]'
+          : 'bg-[#FFFFFF] text-[#5C4B51] border-[#E8DFDA] hover:border-[#5A002C]/40 hover:text-[#5A002C] hover:bg-[#FBF2E8]/60',
         className,
       )}
     >
       {copied ? (
         <>
-          <Check className="w-3.5 h-3.5 text-emerald-600" />
+          <Check className="w-3.5 h-3.5 text-[#00B87C]" />
           Copied!
         </>
       ) : (

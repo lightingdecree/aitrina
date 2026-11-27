@@ -81,11 +81,11 @@ const KANBAN_BOARD_COLUMNS: {
   accent: string;
   dot: string;
 }[] = [
-  { id: 'discovered', backendKey: null, label: 'Discovered', accent: 'border-slate-200 bg-slate-50/80', dot: 'bg-slate-400' },
+  { id: 'discovered', backendKey: null, label: 'Discovered', accent: 'border-[#E8DFDA] bg-[#FBF2E8]/40', dot: 'bg-[#5C4B51]' },
   { id: 'wishlist', backendKey: 'wishlist', label: 'Draft Ready', accent: 'border-amber-200 bg-amber-50/40', dot: 'bg-[#D97706]' },
-  { id: 'applied', backendKey: 'applied', label: 'Applied', accent: 'border-indigo-200 bg-indigo-50/40', dot: 'bg-[#4F46E5]' },
-  { id: 'interview', backendKey: 'interview', label: 'Interviewing', accent: 'border-sky-200 bg-sky-50/40', dot: 'bg-sky-600' },
-  { id: 'offer', backendKey: 'offer', label: 'Offer', accent: 'border-emerald-200 bg-emerald-50/40', dot: 'bg-[#059669]' },
+  { id: 'applied', backendKey: 'applied', label: 'Applied', accent: 'border-[#EEDCC7] bg-[#FBF2E8]/60', dot: 'bg-[#5A002C]' },
+  { id: 'interview', backendKey: 'interview', label: 'Interviewing', accent: 'border-[#E8DFDA] bg-[#FDFBF9]', dot: 'bg-[#73083B]' },
+  { id: 'offer', backendKey: 'offer', label: 'Offer', accent: 'border-[#00D492]/40 bg-[#E8FBF4]/50', dot: 'bg-[#00B87C]' },
 ];
 
 const NEXT_BACKEND_STAGE: Partial<Record<BackendStageKey, { key: BackendStageKey; label: string }>> = {
@@ -94,7 +94,7 @@ const NEXT_BACKEND_STAGE: Partial<Record<BackendStageKey, { key: BackendStageKey
   interview: { key: 'offer', label: 'Offer' },
 };
 
-const REMINDERS_STORAGE_KEY = 'careerpilot_kanban_reminders_v1';
+const REMINDERS_STORAGE_KEY = 'aitrina_kanban_reminders_v1';
 
 export default function ApplyTab({
   hasProfile,
@@ -122,12 +122,14 @@ export default function ApplyTab({
   const [autoScanEnabled, setAutoScanEnabled] = useState(false);
   const [countdown, setCountdown] = useState(60);
 
-  // Follow-up reminder dates per card ID (persisted locally)
+  // Follow-up reminder dates per card ID
   const [reminders, setReminders] = useState<Record<string, string>>({});
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(REMINDERS_STORAGE_KEY);
+      const saved =
+        localStorage.getItem(REMINDERS_STORAGE_KEY) ??
+        localStorage.getItem('careerpilot_kanban_reminders_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') setReminders(parsed);
@@ -374,13 +376,13 @@ export default function ApplyTab({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4F46E5] bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full mb-1.5">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5A002C] bg-[#FBF2E8] border border-[#EEDCC7] px-2.5 py-1 rounded-full mb-1.5">
             <Bot className="w-3.5 h-3.5" /> Step 5 · Autonomous Auto-Apply &amp; Kanban
           </div>
-          <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">
+          <h1 className="text-2xl font-bold text-[#1F1218] tracking-tight">
             Auto-Apply &amp; Pipeline Board
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <p className="text-sm text-[#5C4B51] mt-0.5">
             Configure Autonomous Scout filters, review drafts with HITL approval, and track follow-ups.
           </p>
         </div>
@@ -418,15 +420,15 @@ export default function ApplyTab({
       <div className="card p-5">
         <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-[#4F46E5]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+            <SlidersHorizontal className="w-4 h-4 text-[#5A002C]" />
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1F1218]">
               Autonomous Scout Configuration
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             {autoScanEnabled && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4F46E5] bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full tabular-nums animate-fade-in">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5A002C] bg-[#FBF2E8] border border-[#EEDCC7] px-2.5 py-1 rounded-full tabular-nums animate-fade-in">
                 <Timer className="w-3.5 h-3.5 animate-pulse" />
                 Next scan in {countdown}s
               </span>
@@ -440,14 +442,14 @@ export default function ApplyTab({
               className={clsx(
                 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all',
                 autoScanEnabled
-                  ? 'bg-[#4F46E5] text-white border-[#4F46E5] shadow-sm'
-                  : 'bg-[#FFFFFF] text-slate-700 border-slate-200 hover:border-indigo-300',
+                  ? 'bg-[#5A002C] text-[#F5DEC4] border-[#5A002C] shadow-sm'
+                  : 'bg-[#FFFFFF] text-[#5C4B51] border-[#E8DFDA] hover:border-[#5A002C]/40',
               )}
             >
               <span
                 className={clsx(
                   'w-2 h-2 rounded-full',
-                  autoScanEnabled ? 'bg-emerald-300 animate-ping' : 'bg-slate-300',
+                  autoScanEnabled ? 'bg-[#00D492] animate-ping' : 'bg-[#DECFC8]',
                 )}
               />
               Auto-Scan every 60s
@@ -458,7 +460,7 @@ export default function ApplyTab({
         <div className="grid sm:grid-cols-3 gap-4 items-center">
           {/* Target Role Input */}
           <div>
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1 block">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C4B51] mb-1 block">
               Target Role
             </label>
             <input
@@ -472,9 +474,9 @@ export default function ApplyTab({
 
           {/* Min Match % Slider */}
           <div>
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#5C4B51] mb-1.5">
               <span>Min Match %</span>
-              <span className="text-[#4F46E5] font-bold tabular-nums">{minMatchPct}%</span>
+              <span className="text-[#5A002C] font-bold tabular-nums">{minMatchPct}%</span>
             </div>
             <input
               type="range"
@@ -483,15 +485,15 @@ export default function ApplyTab({
               step={5}
               value={minMatchPct}
               onChange={e => setMinMatchPct(Number(e.target.value))}
-              className="w-full accent-[#4F46E5] cursor-pointer"
+              className="w-full accent-[#5A002C] cursor-pointer"
             />
           </div>
 
           {/* Min Trust Score Slider */}
           <div>
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#5C4B51] mb-1.5">
               <span>Min Trust Score</span>
-              <span className="text-[#059669] font-bold tabular-nums">{minTrustScore}%</span>
+              <span className="text-[#008C5E] font-bold tabular-nums">{minTrustScore}%</span>
             </div>
             <input
               type="range"
@@ -500,7 +502,7 @@ export default function ApplyTab({
               step={5}
               value={minTrustScore}
               onChange={e => setMinTrustScore(Number(e.target.value))}
-              className="w-full accent-[#059669] cursor-pointer"
+              className="w-full accent-[#00B87C] cursor-pointer"
             />
           </div>
         </div>
@@ -508,7 +510,7 @@ export default function ApplyTab({
 
       {/* Friendly Notices / Errors */}
       {!hasProfile && !notice && !error && (
-        <div className="flex items-center gap-2.5 text-sm text-[#4F46E5] bg-indigo-50/80 border border-indigo-200/80 rounded-xl px-4 py-3">
+        <div className="flex items-center gap-2.5 text-sm text-[#5A002C] bg-[#FBF2E8] border border-[#EEDCC7] rounded-xl px-4 py-3">
           <Info className="w-4 h-4 shrink-0" />
           <span>
             Tip: Clicking <strong>Run Autonomous Scout</strong> without an uploaded resume will automatically load the Demo Student Profile first.
@@ -517,8 +519,8 @@ export default function ApplyTab({
       )}
 
       {notice && (
-        <div className="flex items-center gap-2.5 text-sm text-[#059669] bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2.5 text-sm text-[#008C5E] bg-[#E8FBF4] border border-[#00D492]/40 rounded-xl px-4 py-3">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#00B87C]" />
           <span>{notice}</span>
         </div>
       )}
@@ -533,17 +535,17 @@ export default function ApplyTab({
       <div className="grid grid-cols-3 gap-4">
         <div className="card py-4 text-center">
           <p className="text-2xl font-bold text-[#D97706] tabular-nums">{filteredQueue.length}</p>
-          <p className="text-xs font-semibold text-slate-600 mt-0.5">Pending Review</p>
+          <p className="text-xs font-semibold text-[#5C4B51] mt-0.5">Pending Review</p>
         </div>
         <div className="card py-4 text-center">
-          <p className="text-2xl font-bold text-[#4F46E5] tabular-nums">{totalInKanban}</p>
-          <p className="text-xs font-semibold text-slate-600 mt-0.5">Tracked in Pipeline</p>
+          <p className="text-2xl font-bold text-[#5A002C] tabular-nums">{totalInKanban}</p>
+          <p className="text-xs font-semibold text-[#5C4B51] mt-0.5">Tracked in Pipeline</p>
         </div>
         <div className="card py-4 text-center">
-          <p className="text-2xl font-bold text-[#059669] tabular-nums">
+          <p className="text-2xl font-bold text-[#00B87C] tabular-nums">
             {safeKanban.offer.length}
           </p>
-          <p className="text-xs font-semibold text-slate-600 mt-0.5">Offers</p>
+          <p className="text-xs font-semibold text-[#5C4B51] mt-0.5">Offers</p>
         </div>
       </div>
 
@@ -552,7 +554,7 @@ export default function ApplyTab({
         <div className="flex items-center justify-between flex-wrap gap-2">
           <h2 className="section-title flex items-center gap-2.5">
             <span>Human-in-the-Loop Approval Queue</span>
-            <span className="text-xs font-bold bg-amber-50 text-[#D97706] border border-amber-200 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-bold bg-[#FBF2E8] text-[#5A002C] border border-[#EEDCC7] px-2.5 py-0.5 rounded-full">
               {filteredQueue.length}
               {filteredQueue.length !== safeQueue.length && ` / ${safeQueue.length}`}
             </span>
@@ -565,7 +567,7 @@ export default function ApplyTab({
                 setMinMatchPct(0);
                 setMinTrustScore(0);
               }}
-              className="text-xs font-semibold text-[#4F46E5] hover:underline"
+              className="text-xs font-semibold text-[#5A002C] hover:underline"
             >
               Reset scout filters ({safeQueue.length - filteredQueue.length} hidden)
             </button>
@@ -574,15 +576,15 @@ export default function ApplyTab({
 
         {filteredQueue.length === 0 ? (
           <div className="card text-center py-12">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#FBF2E8] text-[#5A002C] flex items-center justify-center mx-auto mb-3">
               <Bot className="w-6 h-6" />
             </div>
-            <p className="font-semibold text-[#0F172A]">
+            <p className="font-semibold text-[#1F1218]">
               {safeQueue.length === 0
                 ? 'Approval queue is clear'
                 : 'No queued packages match current filters'}
             </p>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-[#5C4B51] mt-1">
               {safeQueue.length === 0
                 ? 'Click "Run Autonomous Scout" to draft tailored bullets, cover letters, and DMs.'
                 : 'Lower Min Match % or clear Target Role above to view all drafted packages.'}
@@ -607,17 +609,17 @@ export default function ApplyTab({
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="font-bold text-[#0F172A]">
+                        <h3 className="font-bold text-[#1F1218]">
                           {item?.job_title ?? 'Untitled Role'}
                         </h3>
-                        <p className="text-sm text-slate-600 mt-0.5">
+                        <p className="text-sm text-[#5C4B51] mt-0.5">
                           @ {item?.company ?? 'Unknown Company'}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => openPackageDrawer(item, false)}
-                        className="text-xs font-semibold text-[#4F46E5] hover:underline inline-flex items-center gap-1 shrink-0"
+                        className="text-xs font-semibold text-[#5A002C] hover:underline inline-flex items-center gap-1 shrink-0"
                       >
                         Inspect <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
@@ -643,18 +645,18 @@ export default function ApplyTab({
                     </div>
 
                     {firstBullet ? (
-                      <p className="text-xs text-slate-700 bg-slate-50 border border-slate-200/70 rounded-xl p-3 mt-3 line-clamp-2 font-mono">
+                      <p className="text-xs text-[#1F1218] bg-[#FDFBF9] border border-[#E8DFDA] rounded-xl p-3 mt-3 line-clamp-2 font-mono">
                         {firstBullet}
                       </p>
                     ) : (
-                      <p className="text-xs text-slate-400 bg-slate-50 border border-slate-100 rounded-xl p-3 mt-3 italic">
+                      <p className="text-xs text-[#5C4B51] bg-[#FDFBF9] border border-[#E8DFDA] rounded-xl p-3 mt-3 italic">
                         Click Inspect to review application package details.
                       </p>
                     )}
                   </div>
 
                   {/* HITL Quick Controls */}
-                  <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+                  <div className="flex items-center gap-2 pt-3 border-t border-[#E8DFDA]/70">
                     <button
                       type="button"
                       onClick={() => handleDecision(itemId, true)}
@@ -688,11 +690,11 @@ export default function ApplyTab({
       <div className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
-            <Columns3 className="w-5 h-5 text-[#4F46E5]" />
+            <Columns3 className="w-5 h-5 text-[#5A002C]" />
             <h2 className="section-title">Application Pipeline Kanban</h2>
           </div>
           {safeKanban.rejected.length > 0 && (
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs font-medium text-[#5C4B51]">
               {safeKanban.rejected.length} skipped/rejected archived
             </span>
           )}
@@ -700,7 +702,6 @@ export default function ApplyTab({
 
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
           {KANBAN_BOARD_COLUMNS.map(col => {
-            // Discovered column renders non-queued scouted jobs; others map directly to backend Kanban keys
             if (col.id === 'discovered') {
               return (
                 <div
@@ -712,10 +713,10 @@ export default function ApplyTab({
                 >
                   <div className="flex items-center gap-2 mb-3 px-1">
                     <span className={clsx('w-2 h-2 rounded-full', col.dot)} />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1F1218]">
                       {col.label}
                     </span>
-                    <span className="ml-auto text-[11px] font-bold text-slate-600 bg-[#FFFFFF] border border-slate-200 rounded-full px-2 py-0.5">
+                    <span className="ml-auto text-[11px] font-bold text-[#5C4B51] bg-[#FFFFFF] border border-[#E8DFDA] rounded-full px-2 py-0.5">
                       {discoveredCards.length}
                     </span>
                   </div>
@@ -727,42 +728,41 @@ export default function ApplyTab({
                       return (
                         <div
                           key={cardId}
-                          className="bg-[#FFFFFF] border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5"
+                          className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-xl p-3.5 shadow-sm space-y-2.5"
                         >
                           <div>
-                            <p className="font-bold text-xs text-[#0F172A] leading-snug">
+                            <p className="font-bold text-xs text-[#1F1218] leading-snug">
                               {job?.title ?? 'Untitled Role'}
                             </p>
-                            <p className="text-[11px] text-slate-500 mt-0.5">
+                            <p className="text-[11px] text-[#5C4B51] mt-0.5">
                               @ {job?.company ?? 'Unknown'}
                             </p>
                           </div>
 
                           <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-[#4F46E5] border border-indigo-200">
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FBF2E8] text-[#5A002C] border border-[#EEDCC7]">
                               {job?.match_score ?? 0}% match
                             </span>
                             <button
                               type="button"
                               onClick={handleScout}
                               disabled={scoutLoading}
-                              className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#4F46E5] hover:underline"
+                              className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#5A002C] hover:underline"
                             >
                               <Sparkles className="w-3 h-3" /> Draft
                             </button>
                           </div>
 
-                          {/* Follow-up Reminder */}
-                          <div className="pt-2 border-t border-slate-100">
-                            <label className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 mb-1">
-                              <Calendar className="w-3 h-3 text-[#4F46E5]" />
+                          <div className="pt-2 border-t border-[#E8DFDA]/70">
+                            <label className="flex items-center gap-1.5 text-[10px] font-semibold text-[#5C4B51] mb-1">
+                              <Calendar className="w-3 h-3 text-[#5A002C]" />
                               <span>Follow-Up Reminder</span>
                             </label>
                             <input
                               type="date"
                               value={reminder}
                               onChange={e => updateReminder(cardId, e.target.value)}
-                              className="w-full text-[11px] bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 focus:outline-none focus:border-[#4F46E5]"
+                              className="w-full text-[11px] bg-[#FDFBF9] border border-[#E8DFDA] rounded-lg px-2 py-1 text-[#1F1218] focus:outline-none focus:border-[#5A002C]"
                             />
                           </div>
                         </div>
@@ -770,7 +770,7 @@ export default function ApplyTab({
                     })}
 
                     {discoveredCards.length === 0 && (
-                      <div className="h-32 flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl bg-[#FFFFFF]/60 text-center px-3">
+                      <div className="h-32 flex items-center justify-center text-xs text-[#5C4B51] border border-dashed border-[#E8DFDA] rounded-xl bg-[#FFFFFF]/60 text-center px-3">
                         Run Scout to discover matching roles
                       </div>
                     )}
@@ -793,10 +793,10 @@ export default function ApplyTab({
               >
                 <div className="flex items-center gap-2 mb-3 px-1">
                   <span className={clsx('w-2 h-2 rounded-full', col.dot)} />
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#1F1218]">
                     {col.label}
                   </span>
-                  <span className="ml-auto text-[11px] font-bold text-slate-600 bg-[#FFFFFF] border border-slate-200 rounded-full px-2 py-0.5">
+                  <span className="ml-auto text-[11px] font-bold text-[#5C4B51] bg-[#FFFFFF] border border-[#E8DFDA] rounded-full px-2 py-0.5">
                     {items.length}
                   </span>
                 </div>
@@ -810,13 +810,13 @@ export default function ApplyTab({
                     return (
                       <div
                         key={cardId}
-                        className="bg-[#FFFFFF] border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5"
+                        className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-xl p-3.5 shadow-sm space-y-2.5"
                       >
                         <div>
-                          <p className="font-bold text-xs text-[#0F172A] leading-snug">
+                          <p className="font-bold text-xs text-[#1F1218] leading-snug">
                             {card?.job_title ?? 'Untitled Role'}
                           </p>
-                          <p className="text-[11px] text-slate-500 mt-0.5">
+                          <p className="text-[11px] text-[#5C4B51] mt-0.5">
                             @ {card?.company ?? 'Unknown Company'}
                           </p>
                         </div>
@@ -826,7 +826,7 @@ export default function ApplyTab({
                             className={clsx(
                               'text-[10px] font-semibold px-2 py-0.5 rounded-full border',
                               trust >= 70
-                                ? 'bg-emerald-50 text-[#059669] border-emerald-200'
+                                ? 'bg-[#E8FBF4] text-[#008C5E] border-[#00D492]/40'
                                 : 'bg-amber-50 text-[#D97706] border-amber-200',
                             )}
                           >
@@ -837,7 +837,7 @@ export default function ApplyTab({
                             <button
                               type="button"
                               onClick={() => handleKanbanMove(cardId, nextStage.key)}
-                              className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#4F46E5] hover:underline"
+                              className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#5A002C] hover:underline"
                             >
                               {nextStage.label} <ArrowRight className="w-3 h-3" />
                             </button>
@@ -845,10 +845,10 @@ export default function ApplyTab({
                         </div>
 
                         {/* Follow-Up Reminder Date */}
-                        <div className="pt-2 border-t border-slate-100">
+                        <div className="pt-2 border-t border-[#E8DFDA]/70">
                           <div className="flex items-center justify-between mb-1">
-                            <label className="flex items-center gap-1 text-[10px] font-semibold text-slate-500">
-                              <Calendar className="w-3 h-3 text-[#4F46E5]" />
+                            <label className="flex items-center gap-1 text-[10px] font-semibold text-[#5C4B51]">
+                              <Calendar className="w-3 h-3 text-[#5A002C]" />
                               <span>Follow-Up</span>
                             </label>
                             {reminder && (
@@ -862,7 +862,7 @@ export default function ApplyTab({
                             aria-label={`Follow-up reminder for ${card?.job_title ?? 'card'}`}
                             value={reminder}
                             onChange={e => updateReminder(cardId, e.target.value)}
-                            className="w-full text-[11px] bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 focus:outline-none focus:border-[#4F46E5]"
+                            className="w-full text-[11px] bg-[#FDFBF9] border border-[#E8DFDA] rounded-lg px-2 py-1 text-[#1F1218] focus:outline-none focus:border-[#5A002C]"
                           />
                         </div>
 
@@ -872,7 +872,7 @@ export default function ApplyTab({
                           onChange={e =>
                             handleKanbanMove(cardId, e.target.value as BackendStageKey)
                           }
-                          className="w-full text-[11px] bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 focus:outline-none focus:border-[#4F46E5]"
+                          className="w-full text-[11px] bg-[#FDFBF9] border border-[#E8DFDA] rounded-lg px-2 py-1 text-[#1F1218] focus:outline-none focus:border-[#5A002C]"
                         >
                           {KANBAN_STAGE_OPTIONS.map(opt => (
                             <option key={opt.key} value={opt.key}>
@@ -885,7 +885,7 @@ export default function ApplyTab({
                   })}
 
                   {items.length === 0 && (
-                    <div className="h-32 flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl bg-[#FFFFFF]/60">
+                    <div className="h-32 flex items-center justify-center text-xs text-[#5C4B51] border border-dashed border-[#E8DFDA] rounded-xl bg-[#FFFFFF]/60">
                       No roles here
                     </div>
                   )}
@@ -932,9 +932,9 @@ export default function ApplyTab({
       >
         {drawerItem && (
           <>
-            <div className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#5C4B51]">
                   Tailored Resume Bullets
                 </p>
                 <CopyButton text={drawerBullets.join('\n')} />
@@ -944,20 +944,20 @@ export default function ApplyTab({
                   {drawerBullets.map((b, i) => (
                     <li
                       key={i}
-                      className="text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200/70 rounded-xl p-3 leading-relaxed"
+                      className="text-xs font-mono text-[#1F1218] bg-[#FDFBF9] border border-[#E8DFDA] rounded-xl p-3 leading-relaxed"
                     >
                       {b}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-slate-400 italic">No tailored bullets returned.</p>
+                <p className="text-xs text-[#5C4B51] italic">No tailored bullets returned.</p>
               )}
             </div>
 
-            <div className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#5C4B51]">
                   Tailored Cover Letter
                 </p>
                 <div className="flex items-center gap-2">
@@ -985,20 +985,20 @@ export default function ApplyTab({
                   }
                 />
               ) : (
-                <div className="text-sm text-slate-700 bg-slate-50 border border-slate-200/60 rounded-xl p-4 whitespace-pre-wrap leading-relaxed">
+                <div className="text-sm text-[#1F1218] bg-[#FDFBF9] border border-[#E8DFDA] rounded-xl p-4 whitespace-pre-wrap leading-relaxed">
                   {getCoverLetterText(drawerItem) || 'No cover letter draft provided.'}
                 </div>
               )}
             </div>
 
-            <div className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#5C4B51]">
                   Recruiter Cold DM
                 </p>
                 <CopyButton text={drawerItem?.package?.cold_dm ?? ''} />
               </div>
-              <p className="text-sm text-slate-700 bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 italic leading-relaxed">
+              <p className="text-sm text-[#1F1218] bg-[#FBF2E8] border border-[#EEDCC7] rounded-xl p-4 italic leading-relaxed">
                 {drawerItem?.package?.cold_dm || 'No cold DM draft provided.'}
               </p>
             </div>
@@ -1008,7 +1008,7 @@ export default function ApplyTab({
                 href={drawerItem.package.apply_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F46E5] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5A002C] hover:underline"
               >
                 <ExternalLink className="w-3.5 h-3.5" /> Open Official Job Posting
               </a>

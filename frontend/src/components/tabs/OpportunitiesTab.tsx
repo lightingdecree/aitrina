@@ -51,10 +51,10 @@ function TrustBadge({ score }: { score: number }) {
       className={clsx(
         'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border',
         isHigh
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200/70'
+          ? 'bg-[#E8FBF4] text-[#008C5E] border-[#00D492]/40'
           : isMed
-            ? 'bg-amber-50 text-amber-700 border-amber-200/70'
-            : 'bg-rose-50 text-rose-700 border-rose-200/70',
+            ? 'bg-amber-50 text-[#D97706] border-amber-200'
+            : 'bg-rose-50 text-[#E11D48] border-rose-200',
       )}
     >
       {isHigh ? <ShieldCheck className="w-3.5 h-3.5" /> : <ShieldAlert className="w-3.5 h-3.5" />}
@@ -208,13 +208,13 @@ export default function OpportunitiesTab({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-1.5">
-            <Search className="w-3.5 h-3.5" /> Step 2 · Opportunities & Gap Matrix
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5A002C] bg-[#FBF2E8] border border-[#EEDCC7] px-2.5 py-1 rounded-full mb-1.5">
+            <Search className="w-3.5 h-3.5" /> Step 2 · Opportunities &amp; Gap Matrix
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            RAG Job Scout & Scam Shield
+          <h1 className="text-2xl font-bold text-[#1F1218] tracking-tight">
+            RAG Job Scout &amp; Scam Shield
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="text-sm text-[#5C4B51] mt-0.5">
             Semantic matching across tech internships with 0–100% Trust Scoring and live skill gap mapping.
           </p>
         </div>
@@ -225,7 +225,7 @@ export default function OpportunitiesTab({
             onClick={() => setCustomJdOpen(true)}
             className="btn-secondary"
           >
-            <FileText className="w-4 h-4 text-indigo-600" />
+            <FileText className="w-4 h-4 text-[#5A002C]" />
             Paste Custom JD
           </button>
           <button
@@ -253,14 +253,14 @@ export default function OpportunitiesTab({
       </div>
 
       {error && (
-        <div className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-4 py-3">
+        <div className="text-sm text-[#E11D48] bg-rose-50 border border-rose-200 rounded-xl px-4 py-3">
           {error}
         </div>
       )}
 
       {/* Filter Pills & Summary Strip */}
       {jobs.length > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white border border-slate-200/80 rounded-2xl px-5 py-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl px-5 py-3.5 shadow-[0_1px_3px_rgba(31,18,24,0.03)]">
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
@@ -285,8 +285,8 @@ export default function OpportunitiesTab({
               </button>
             ))}
           </div>
-          <span className="text-xs text-slate-400">
-            Click any role to open full JD & gap drawer
+          <span className="text-xs text-[#5C4B51]">
+            Click any role to open full JD &amp; gap drawer
           </span>
         </div>
       )}
@@ -310,16 +310,16 @@ export default function OpportunitiesTab({
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-bold text-slate-900 leading-snug">
+                      <h3 className="font-bold text-[#1F1218] leading-snug">
                         {isScam && (
-                          <AlertTriangle className="w-4 h-4 text-rose-500 inline mr-1.5 -mt-0.5" />
+                          <AlertTriangle className="w-4 h-4 text-[#E11D48] inline mr-1.5 -mt-0.5" />
                         )}
                         {job.title}
                       </h3>
                     </div>
 
-                    <p className="text-sm text-slate-600 mt-0.5">
-                      {job.company} · <span className="text-slate-400">{job.location}</span>
+                    <p className="text-sm text-[#5C4B51] mt-0.5">
+                      {job.company} · <span className="text-[#857278]">{job.location}</span>
                     </p>
 
                     <div className="flex flex-wrap items-center gap-2 mt-2.5">
@@ -328,16 +328,16 @@ export default function OpportunitiesTab({
                         {Math.round(job.similarity_score * 100)}% semantic
                       </span>
                       {job.stipend && (
-                        <span className="text-xs font-medium text-slate-500">{job.stipend}</span>
+                        <span className="text-xs font-medium text-[#5C4B51]">{job.stipend}</span>
                       )}
                     </div>
                   </div>
                 </div>
 
                 {/* Concise preview footer */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#E8DFDA]/70 flex items-center justify-between gap-2">
                   {isScam ? (
-                    <span className="text-xs font-medium text-rose-600 truncate">
+                    <span className="text-xs font-medium text-[#E11D48] truncate">
                       🚩 {job.red_flags?.[0] ?? 'Flagged as ghost/scam listing'}
                     </span>
                   ) : (
@@ -355,7 +355,7 @@ export default function OpportunitiesTab({
                     </div>
                   )}
 
-                  <span className="text-xs font-semibold text-indigo-600 inline-flex items-center gap-1 shrink-0">
+                  <span className="text-xs font-semibold text-[#5A002C] inline-flex items-center gap-1 shrink-0">
                     Details <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -365,13 +365,13 @@ export default function OpportunitiesTab({
         </div>
       ) : (
         <div className="card text-center py-16">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded-2xl bg-[#FBF2E8] text-[#5A002C] flex items-center justify-center mx-auto mb-3">
             <TrendingUp className="w-6 h-6" />
           </div>
-          <p className="font-semibold text-slate-800">
+          <p className="font-semibold text-[#1F1218]">
             {jobs.length === 0 ? 'No opportunities scouted yet' : 'No jobs match this filter'}
           </p>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-[#5C4B51] mt-1">
             {jobs.length === 0
               ? 'Click "Run RAG Scout" or "Load Demo Student Profile" in the top bar.'
               : 'Try switching back to "All" filter pills above.'}
@@ -385,7 +385,7 @@ export default function OpportunitiesTab({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 className="section-title">JD Skill Gap Matrix</h2>
-              <p className="text-sm text-slate-500 mt-0.5">
+              <p className="text-sm text-[#5C4B51] mt-0.5">
                 Cross-referenced against your verified profile and target internships.
               </p>
             </div>
@@ -402,49 +402,49 @@ export default function OpportunitiesTab({
 
           {/* 3-Column Overview: Matched / Missing Must-Haves / Nice-to-Haves */}
           <div className="grid md:grid-cols-3 gap-4">
-            <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/70 p-4">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3">
+            <div className="rounded-xl bg-[#E8FBF4]/70 border border-[#00D492]/40 p-4">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#008C5E] mb-3">
                 <CheckCircle2 className="w-4 h-4" /> Matched Skills ({matrixSummary.matched.length})
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {matrixSummary.matched.map(s => (
-                  <span key={s} className="skill-badge skill-badge-emerald bg-white">
+                  <span key={s} className="skill-badge skill-badge-emerald bg-[#FFFFFF]">
                     {s}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-xl bg-rose-50/60 border border-rose-200/70 p-4">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-700 mb-3">
+            <div className="rounded-xl bg-rose-50/70 border border-rose-200/80 p-4">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-3">
                 <XCircle className="w-4 h-4" /> Missing Must-Haves ({matrixSummary.mustHaves.length})
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {matrixSummary.mustHaves.length > 0 ? (
                   matrixSummary.mustHaves.map(s => (
-                    <span key={s} className="skill-badge skill-badge-rose bg-white">
+                    <span key={s} className="skill-badge skill-badge-rose bg-[#FFFFFF]">
                       {s}
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs text-slate-400">No high-priority gaps!</span>
+                  <span className="text-xs text-[#5C4B51]">No high-priority gaps!</span>
                 )}
               </div>
             </div>
 
-            <div className="rounded-xl bg-amber-50/60 border border-amber-200/70 p-4">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 mb-3">
+            <div className="rounded-xl bg-[#FBF2E8]/80 border border-[#EEDCC7] p-4">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5A002C] mb-3">
                 <Star className="w-4 h-4" /> Nice-to-Haves ({matrixSummary.niceToHaves.length})
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {matrixSummary.niceToHaves.length > 0 ? (
                   matrixSummary.niceToHaves.map(s => (
-                    <span key={s} className="skill-badge skill-badge-amber bg-white">
+                    <span key={s} className="skill-badge skill-badge-amber bg-[#FFFFFF]">
                       {s}
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs text-slate-400">All bonus skills covered!</span>
+                  <span className="text-xs text-[#5C4B51]">All bonus skills covered!</span>
                 )}
               </div>
             </div>
@@ -455,37 +455,37 @@ export default function OpportunitiesTab({
             {gaps.map(gap => (
               <div
                 key={gap.id}
-                className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4"
+                className="rounded-xl border border-[#E8DFDA] bg-[#FDFBF9] p-4"
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-bold text-sm text-slate-900">{gap.skill}</span>
+                  <span className="font-bold text-sm text-[#1F1218]">{gap.skill}</span>
                   <span
                     className={clsx(
                       'text-[10px] px-2 py-0.5 rounded-full font-bold',
                       gap.urgency === 'High'
-                        ? 'bg-rose-100 text-rose-700'
+                        ? 'bg-rose-100 text-[#E11D48]'
                         : gap.urgency === 'Medium'
-                          ? 'bg-amber-100 text-amber-700'
-                          : 'bg-slate-200 text-slate-600',
+                          ? 'bg-amber-100 text-[#D97706]'
+                          : 'bg-[#F7F3F0] text-[#5C4B51]',
                     )}
                   >
                     {gap.urgency}
                   </span>
                 </div>
-                <div className="h-1.5 bg-slate-200/70 rounded-full overflow-hidden mb-1.5">
+                <div className="h-1.5 bg-[#EDE5E0] rounded-full overflow-hidden mb-1.5">
                   <div
-                    className="h-full rounded-full bg-indigo-500 transition-all duration-700"
+                    className="h-full rounded-full bg-[#5A002C] transition-all duration-700"
                     style={{ width: `${Math.min(100, gap.frequency * 22)}%` }}
                   />
                 </div>
-                <p className="text-xs text-slate-500 mb-2">
+                <p className="text-xs text-[#5C4B51] mb-2">
                   Required by {gap.frequency} matched {gap.frequency === 1 ? 'role' : 'roles'}
                 </p>
                 <div className="flex flex-wrap gap-1">
                   {gap.jobs_requiring.slice(0, 2).map((j, i) => (
                     <span
                       key={i}
-                      className="text-[10px] text-slate-600 bg-white border border-slate-200/70 px-2 py-0.5 rounded-md truncate max-w-full"
+                      className="text-[10px] text-[#5C4B51] bg-[#FFFFFF] border border-[#E8DFDA] px-2 py-0.5 rounded-md truncate max-w-full"
                     >
                       {j}
                     </span>
@@ -527,7 +527,7 @@ export default function OpportunitiesTab({
       >
         {selectedJob && (
           <>
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 flex items-center gap-5">
+            <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-5 flex items-center gap-5">
               <AnimatedRing score={selectedJob.match_score} size={76} strokeWidth={6} />
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -538,7 +538,7 @@ export default function OpportunitiesTab({
                     Posted {selectedJob.posted_days_ago}d ago
                   </span>
                 </div>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p className="text-sm text-[#5C4B51] leading-relaxed">
                   {selectedJob.match_summary}
                 </p>
               </div>
@@ -546,12 +546,12 @@ export default function OpportunitiesTab({
 
             {selectedJob.red_flags && selectedJob.red_flags.length > 0 && (
               <div className="bg-rose-50 border border-rose-200 rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-sm font-bold text-rose-700 mb-2">
-                  <ShieldAlert className="w-4 h-4" /> Ghost-Job & Scam Detector Red Flags
+                <div className="flex items-center gap-2 text-sm font-bold text-[#E11D48] mb-2">
+                  <ShieldAlert className="w-4 h-4" /> Ghost-Job &amp; Scam Detector Red Flags
                 </div>
                 <ul className="space-y-1.5">
                   {selectedJob.red_flags.map((flag, i) => (
-                    <li key={i} className="text-sm text-rose-700 flex items-start gap-2">
+                    <li key={i} className="text-sm text-[#E11D48] flex items-start gap-2">
                       <span>•</span>
                       <span>{flag}</span>
                     </li>
@@ -561,8 +561,8 @@ export default function OpportunitiesTab({
             )}
 
             <div className="grid sm:grid-cols-3 gap-4">
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2.5">
+              <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#008C5E] mb-2.5">
                   Matched Skills
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -573,13 +573,13 @@ export default function OpportunitiesTab({
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs text-slate-400">None yet</span>
+                    <span className="text-xs text-[#5C4B51]">None yet</span>
                   )}
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-rose-700 mb-2.5">
+              <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-2.5">
                   Missing Must-Haves
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -590,13 +590,13 @@ export default function OpportunitiesTab({
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs text-slate-400">All covered!</span>
+                    <span className="text-xs text-[#5C4B51]">All covered!</span>
                   )}
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2.5">
+              <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#D97706] mb-2.5">
                   Nice-to-Haves / Core
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -619,7 +619,7 @@ export default function OpportunitiesTab({
         title="Custom JD Analyzer"
         subtitle="Paste any job description to compare skills and check scam red flags."
       >
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-5 space-y-4">
           <textarea
             className="input-field h-40 resize-none"
             placeholder="Paste a full job description here (requirements, stipend, application link)…"
@@ -632,17 +632,17 @@ export default function OpportunitiesTab({
             disabled={!jdPaste.trim()}
             className="btn-primary w-full"
           >
-            <Sparkles className="w-4 h-4" /> Analyze JD Fit & Trust Score
+            <Sparkles className="w-4 h-4" /> Analyze JD Fit &amp; Trust Score
           </button>
         </div>
 
         {customResult && (
           <div className="space-y-4 animate-fade-in">
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 flex items-center gap-5">
+            <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-2xl p-5 flex items-center gap-5">
               <AnimatedRing score={customResult.matchScore} size={72} strokeWidth={6} />
               <div>
                 <TrustBadge score={customResult.trustScore} />
-                <p className="text-sm text-slate-600 mt-2">
+                <p className="text-sm text-[#5C4B51] mt-2">
                   Matched {customResult.matched.length} skills against your current profile.
                 </p>
               </div>
@@ -650,32 +650,32 @@ export default function OpportunitiesTab({
 
             {customResult.redFlags.length > 0 && (
               <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-1">
-                <p className="text-xs font-bold text-rose-700 uppercase">Scam Signals Detected</p>
+                <p className="text-xs font-bold text-[#E11D48] uppercase">Scam Signals Detected</p>
                 {customResult.redFlags.map((f, i) => (
-                  <p key={i} className="text-sm text-rose-700">• {f}</p>
+                  <p key={i} className="text-sm text-[#E11D48]">• {f}</p>
                 ))}
               </div>
             )}
 
             <div className="grid sm:grid-cols-3 gap-3">
-              <div className="bg-white border border-slate-200/80 rounded-xl p-4">
-                <p className="text-xs font-bold text-emerald-700 uppercase mb-2">Matched</p>
+              <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-xl p-4">
+                <p className="text-xs font-bold text-[#008C5E] uppercase mb-2">Matched</p>
                 <div className="flex flex-wrap gap-1.5">
                   {customResult.matched.map(s => (
                     <span key={s} className="skill-badge skill-badge-emerald">{s}</span>
                   ))}
                 </div>
               </div>
-              <div className="bg-white border border-slate-200/80 rounded-xl p-4">
-                <p className="text-xs font-bold text-rose-700 uppercase mb-2">Missing Must-Haves</p>
+              <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-xl p-4">
+                <p className="text-xs font-bold text-[#E11D48] uppercase mb-2">Missing Must-Haves</p>
                 <div className="flex flex-wrap gap-1.5">
                   {customResult.missingMustHaves.map(s => (
                     <span key={s} className="skill-badge skill-badge-rose">{s}</span>
                   ))}
                 </div>
               </div>
-              <div className="bg-white border border-slate-200/80 rounded-xl p-4">
-                <p className="text-xs font-bold text-amber-700 uppercase mb-2">Nice-to-Haves</p>
+              <div className="bg-[#FFFFFF] border border-[#E8DFDA] rounded-xl p-4">
+                <p className="text-xs font-bold text-[#D97706] uppercase mb-2">Nice-to-Haves</p>
                 <div className="flex flex-wrap gap-1.5">
                   {customResult.niceToHaves.map(s => (
                     <span key={s} className="skill-badge skill-badge-amber">{s}</span>
