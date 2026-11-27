@@ -188,7 +188,7 @@ export default function HomePage() {
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
                 <span className="font-bold text-base tracking-tight text-[#0F172A]">
-                  CareerPilot
+                  Aitrina
                 </span>
                 <span
                   className={clsx(

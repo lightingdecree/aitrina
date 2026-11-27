@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'CareerPilot — Autonomous Career Agent',
+  title: 'Aitrina — Autonomous Career Agent',
   description:
     'AI-powered career agent: resume analysis, semantic job scouting, skill gap matrix, learning roadmap, voice mock interviews, and human-in-the-loop auto-apply.',
 };
