@@ -13,8 +13,7 @@ import type {
   KanbanMoveResult,
 } from '@/types';
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:8000';
+const BASE_URL = 'https://aitina-backend.onrender.com';
 
 function normalizeResponse<T>(data: Partial<ApiResponse<T>> | null | undefined): ApiResponse<T> {
   return {
