@@ -60,8 +60,8 @@ Every backend endpoint returns both the structured result and an agent_trace arr
 
 ### 1. Clone the Repository
 
-    git clone https://github.com/lightingdecree/careerpilot-ragathon-.git
-    cd careerpilot-ragathon-
+    git clone https://github.com/lightingdecree/aitrina.git
+    cd aitrina
 
 ### 2. Run the Backend (FastAPI)
 
